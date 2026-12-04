@@ -21,9 +21,23 @@ However, it would be better to follow the guides to set up your own environment.
 Other versions of Python, PyTorch, and CUDA may also work. However, for rapid replication of our results, we recommend the settings above, primarily to facilitate the installation of <a href="https://github.com/facebookresearch/theseus">Theseus</a>.
 
 ### NEW!
-We have tried Theseus and verified our NeRC model on ARM CPU with or without NVIDIA GPU. If you use MacOS, even though training can not be performed, you can still try NeRC for inference. Kindly check: <a href="https://github.com/AILocAR/theseus_aarch64">Theseus for ARM64/AArch64 CPU</a> .
+We have tried Theseus and verified our NeRC model on ARM CPU with or without NVIDIA GPU. If you use macOS, you can still train or test NeRC even without an NVIDIA GPU. Kindly check: <a href="https://github.com/AILocAR/theseus_aarch64">Theseus for ARM64/AArch64 CPU</a> .
 
-### Step-by-step Guide:
+We also provide here instructions on how to build Theseus from source and install the necessary libraries for NeRC on Linux with an x86 CPU and an NVIDIA GPU:
+```bash
+# Before creating a conda environment with a CUDA toolkit with version label 3.10, check the maximum supported CUDA version of your NVIDIA GPU: nvidia-smi
+conda create -n YOUR_ENVIRONMENT_NAME -c nvidia -c conda-forge python=3.10 "cuda-toolkit=13.0" "cuda-version=13.0" suitesparse "scikit-sparse>=0.4.11,<0.5" -y
+conda activate YOUR_ENVIRONMENT_NAME
+pip install torch --index-url https://download.pytorch.org/whl/cu130
+git clone https://github.com/facebookresearch/theseus.git
+cd theseus
+pip install -e . --no-build-isolation
+python examples/simple_example.py      # Verification
+# Install other packages
+conda install -c conda-forge ipykernel matplotlib pandas tqdm -y
+```
+
+### Legacy: Step-by-step Guide:
 * Create a new environment using <a href="https://www.anaconda.com/docs/getting-started/miniconda/install#linux-terminal-installer">conda</a>: `$ conda create --name nerc python=3.10 -y`
 * Activate the nerc environment: `$ conda activate nerc`
 * Install and update pip in the environment: `$ python -m pip install -U pip`
